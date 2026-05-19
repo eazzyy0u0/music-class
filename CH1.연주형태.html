@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수업 자료: 음악의 연주 형태</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --accent: #eab308;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+        body { background-color: var(--bg-main); color: var(--text-light); font-family: 'Noto Sans KR', sans-serif; line-height: 1.7; padding-top: 80px; }
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; z-index: 1000; }
+        .navbar .logo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--accent); }
+        .nav-links { display: flex; gap: 20px; list-style: none; }
+        .nav-links a { color: var(--text-light); text-decoration: none; font-size: 16px; font-weight: 500; padding: 8px 16px; border-radius: 20px; transition: all 0.3s ease; }
+        .nav-links a:hover, .nav-links a.active { background: var(--accent); color: var(--bg-main); font-weight: 700; }
+        .intro-hero { height: 70vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: radial-gradient(circle at center, rgba(234, 179, 8, 0.1) 0%, transparent 70%); }
+        .intro-hero h1 { font-size: 54px; font-weight: 700; margin-bottom: 15px; letter-spacing: -1px; }
+        .intro-hero p { font-size: 20px; color: var(--text-muted); }
+        .scroll-down { margin-top: 40px; font-size: 24px; color: var(--accent); animation: bounce 2s infinite; }
+        section { padding: 100px 40px 80px 40px; max-width: 1200px; margin: 0 auto; border-bottom: 1px solid var(--border); }
+        .section-header { margin-bottom: 50px; text-align: center; }
+        .section-header p { font-family: 'Playfair Display', serif; color: var(--accent); font-size: 18px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+        .section-header h2 { font-size: 36px; font-weight: 700; }
+        .tab-container { display: flex; flex-direction: column; gap: 30px; }
+        .tab-buttons { display: flex; justify-content: center; gap: 15px; }
+        .tab-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-light); padding: 12px 30px; font-size: 18px; font-weight: 500; cursor: pointer; border-radius: 8px; transition: all 0.3s; }
+        .tab-btn.active { background: var(--accent); color: var(--bg-main); border-color: var(--accent); font-weight: 700; }
+        .tab-content { display: none; background: var(--bg-card); border-radius: 12px; padding: 40px; border: 1px solid var(--border); }
+        .tab-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .part-list { list-style: none; display: flex; flex-direction: column; gap: 25px; }
+        .quiz-item { border-left: 4px solid var(--border); padding: 15px 20px; background: rgba(255, 255, 255, 0.02); border-radius: 0 8px 8px 0; cursor: pointer; transition: all 0.3s ease; }
+        .quiz-item:hover { background: rgba(234, 179, 8, 0.05); border-left-color: var(--text-muted); }
+        .quiz-trigger { font-size: 18px; color: var(--text-muted); font-weight: 500; }
+        .quiz-trigger i { margin-right: 10px; color: var(--accent); }
+        .quiz-content { display: none; opacity: 0; transform: translateY(-5px); transition: all 0.4s ease; }
+        .quiz-item.active { border-left-color: var(--accent); background: rgba(234, 179, 8, 0.02); }
+        .quiz-item.active .quiz-trigger { display: none; }
+        .quiz-item.active .quiz-content { display: block; opacity: 1; transform: translateY(0); }
+        .quiz-content h4 { font-size: 24px; color: var(--accent); margin-bottom: 5px; }
+        .quiz-content p { color: var(--text-light); font-size: 16px; }
+        .img-box { width: 100%; height: 350px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 40px 30px; transition: transform 0.3s, border-color 0.3s; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .card .icon-tag { font-size: 36px; color: var(--accent); margin-bottom: 25px; }
+        .card h3 { font-size: 26px; margin-bottom: 15px; }
+        .card p { color: var(--text-muted); font-size: 16px; }
+        .card .badge { position: absolute; top: 20px; right: 20px; background: rgba(234, 179, 8, 0.1); color: var(--accent); padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+        .table-wrapper { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 40px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 20px 30px; }
+        th { background: rgba(0, 0, 0, 0.2); color: var(--accent); font-size: 18px; font-weight: 700; border-bottom: 2px solid var(--border); }
+        td { border-bottom: 1px solid var(--border); font-size: 16px; }
+        tr:last-child td { border-bottom: none; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">MUSIC CLASS</div>
+        <ul class="nav-links">
+            <li><a href="#intro" class="active">Home</a></li>
+            <li><a href="#section1">01. 성부 구성</a></li>
+            <li><a href="#section2">02. 성악 연주형태</a></li>
+            <li><a href="#section3">03. 기악 연주형태</a></li>
+        </ul>
+    </nav>
+    <div class="intro-hero" id="intro">
+        <p>Vocal & Instrumental Performance Formats</p>
+        <h1>음악의 다양한 연주 형태</h1>
+        <p>목소리와 악기가 만들어내는 다채로운 하모니의 세계</p>
+        <div class="scroll-down"><i class="fa-solid fa-chevron-down"></i></div>
+    </div>
+    <section id="section1">
+        <div class="section-header">
+            <p>Part 01</p>
+            <h2>목소리 성부 구성</h2>
+        </div>
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="openTab(event, 'female')">여성 성부 (Female)</button>
+                <button class="tab-btn" onclick="openTab(event, 'male')">남성 성부 (Male)</button>
+            </div>
+            <div id="female" class="tab-content active">
+                <ul class="part-list">
+                    <li class="quiz-item" onclick="toggleQuiz(this)">
+                        <div class="quiz-trigger"><i class="fa-solid fa-circle-question"></i>여성의 가장 높은 성부는? </div>
+                        <div class="quiz-content">
+                            <h4>소프라노 (Soprano)</h4>
+                            <p>여성의 가장 높은 음역. 화려하고 극적인 선율을 담당하며 오페라의 주연을 맡습니다.</p>
+                        </div>
+                    </li>
+                    <li class="quiz-item" onclick="toggleQuiz(this)">
+                        <div class="quiz-trigger"><i class="fa-solid fa-circle-question"></i>소프라노와 알토 사이의 중간 성부는? </div>
+                        <div class="quiz-content">
+                            <h4>메조 소프라노 (Mezzo Soprano)</h4>
+                            <p>소프라노와 알토 사이의 중간 음역. 따뜻하고 깊이감 있는 음색이 특징입니다.</p>
+                        </div>
+                    </li>
+                    <li class="quiz-item" onclick="toggleQuiz(this)">
+                        <div class="quiz-trigger"><i class="fa-solid fa-circle-question"></i>여성의 가장 낮은 성부는? </div>
+                        <div class="quiz-content">
+                            <h4>알토 (Alto)</h4>
+                            <p>여성의 가장 낮은 음역. 풍부하며 합창 시 기초 화음을 견고하게 받쳐줍니다.</p>
+                        </div>
+                    </li>
+                </ul>
+                <div class="img-box"><img src="http://googleusercontent.com/image_collection/image_retrieval/18109839727986414209" alt="여성 성악가"></div>
+            </div>
+            <div id="male" class="tab-content">
+                <ul class="part-list">
+                    <li class="quiz-item" onclick="toggleQuiz(this)">
+                        <div class="quiz-trigger"><i class="fa-solid fa-circle-question"></i>남성의 가장 높은 성부는?</div>
+                        <div class="quiz-content">
+                            <h4>테너 (Tenor)</h4>
+                            <p>남성의 가장 높은 음역. 화려하고 힘찬 고음이 특징이며 주역 가수로 활약합니다.</p>
+                        </div>
+                    </li>
+                    <li class="quiz-item" onclick="toggleQuiz(this)">
+                        <div class="quiz-trigger"><i class="fa-solid fa-circle-question"></i> 테너와 베이스 사이의 중간 성부는?</div>
+                        <div class="quiz-content">
+                            <h4>바리톤 (Baritone)</h4>
+                            <p>테너와 베이스 사이의 음역. 대중적이면서 중후한 남성의 매력을 풍깁니다.</p>
+                        </div>
+                    </li>
+                    <li class="quiz-item" onclick="toggleQuiz(this)">
+                        <div class="quiz-trigger"><i class="fa-solid fa-circle-question"></i>남성의 가장 낮은 성부는? </div>
+                        <div class="quiz-content">
+                            <h4>베이스 (Bass)</h4>
+                            <p>남성의 가장 낮은 음역. 깊은 울림을 주며 전체 음악의 무게중심을 잡아줍니다.</p>
+                        </div>
+                    </li>
+                </ul>
+                <div class="img-box"><img src="http://googleusercontent.com/image_collection/image_retrieval/1587988545877452659" alt="남성 성악가"></div>
+            </div>
+        </div>
+    </section>
+    <section id="section2">
+        <div class="section-header">
+            <p>Part 02</p>
+            <h2>성악의 연주 형태</h2>
+        </div>
+        <div class="grid-layout">
+            <div class="card">
+                <div class="badge">1인</div>
+                <div class="icon-tag"><i class="fa-solid fa-microphone"></i></div>
+                <h3>독창 (Solo)</h3>
+                <p>한 사람이 노래하고 보통 피아노나 오케스트라 반주가 따릅니다. 가창자의 기량을 온전히 감상할 수 있습니다.</p>
+            </div>
+            <div class="card">
+                <div class="badge">소규모</div>
+                <div class="icon-tag"><i class="fa-solid fa-users"></i></div>
+                <h3>중창 (Ensemble)</h3>
+                <p>2명에서 10명 내외의 소수 연주자가 각각 독립된 성부를 담당하여 정교한 하모니를 만듭니다.</p>
+            </div>
+            <div class="card">
+                <div class="badge">대규모</div>
+                <div class="icon-tag"><i class="fa-solid fa-people-group"></i></div>
+                <h3>합창 (Choir)</h3>
+                <p>많은 인원이 여러 성부로 나뉘어 함께 노래합니다. 웅장하고 압도적인 음량감을 자랑합니다.</p>
+            </div>
+        </div>
+    </section>
+    <section id="section3" style="border-bottom: none;">
+        <div class="section-header">
+            <p>Part 03</p>
+            <h2>기악의 연주 형태</h2>
+        </div>
+        <div class="grid-layout">
+            <div class="card">
+                <div class="badge">1인</div>
+                <div class="icon-tag"><i class="fa-solid fa-music"></i></div>
+                <h3>독주 (Solo)</h3>
+                <p>하나의 악기로만 연주하는 형태입니다. 피아노 독주 혹은 반주를 동반한 악기 연주가 해당합니다.</p>
+            </div>
+            <div class="card">
+                <div class="badge">소규모</div>
+                <div class="icon-tag"><i class="fa-solid fa-guitar"></i></div>
+                <h3>실내악 (Chamber)</h3>
+                <p>작은 방이나 홀에서 2~10명 정도가 연주하는 기악 합주입니다. 현악 4중주가 대표적입니다.</p>
+            </div>
+            <div class="card">
+                <div class="badge">대규모</div>
+                <div class="icon-tag"><i class="fa-solid fa-gavel"></i></div>
+                <h3>관현악 (Orchestra)</h3>
+                <p>현악기, 관악기, 타악기가 총동원되는 대규모 연주입니다. 지휘자의 통솔 아래 수십 명의 소리가 조화를 이룹니다.</p>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr><th>규모</th><th>성악 형태</th><th>기악 형태</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>1인 연주</strong></td><td>독창 (Solo)</td><td>독주 (Solo)</td></tr>
+                    <tr><td><strong>소규모 연주</strong></td><td>중창 (Ensemble)</td><td>실내악 (Chamber Music)</td></tr>
+                    <tr><td><strong>대규모 연주</strong></td><td>합창 (Choir)</td><td>관현악 (Orchestra)</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <script>
+        function toggleQuiz(element) { element.classList.toggle("active"); }
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) { tabContents[i].classList.remove("active"); }
+            const tabButtons = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabButtons.length; i++) { tabButtons[i].classList.remove("active"); }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section, .intro-hero');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            let current = '';
+            const pageY = window.pageYOffset || document.documentElement.scrollTop;
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageY >= sectionTop - 200) { current = section.getAttribute('id'); }
+            });
+            navLinks.forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === '#' + current) { a.classList.add('active'); }
+            });
+        });
+    </script>
+</body>
+</html>
